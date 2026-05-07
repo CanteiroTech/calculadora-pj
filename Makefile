@@ -1,0 +1,16 @@
+run:
+	fastapi dev
+
+serve:
+	fastapi start
+
+format:
+	@ruff format .
+	@ruff check --fix .
+
+check:
+	@ruff format --check .
+	@ruff check .
+
+pre-commit\:install:
+	@pre-commit install
