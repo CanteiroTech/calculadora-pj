@@ -1,11 +1,12 @@
 from datetime import datetime, timedelta, timezone
-from os import getenv
+from src.core.config import settings
 
 import jwt
 
 
+
 def decode_token(token: str) -> dict:
-    return jwt.decode(token, getenv("JWT_SECRET", "mysecret"), algorithms=["HS256"])
+    return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
 
 
 def encode_token(data: dict, expiration_minutes: int = 120) -> str:
@@ -15,6 +16,6 @@ def encode_token(data: dict, expiration_minutes: int = 120) -> str:
             "iat": datetime.now(tz=timezone.utc),
             "exp": datetime.now(tz=timezone.utc) + timedelta(minutes=expiration_minutes),
         },
-        key=getenv("JWT_SECRET", "mysecret"),
-        algorithm="HS256",
+        key=settings.jwt_secret,
+        algorithm=settings.jwt_algorithm,
     )
