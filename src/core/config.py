@@ -1,12 +1,15 @@
 import os
+from typing import Any
 
 from pydantic_settings import BaseSettings
-from typing import Any
+
 
 class Settings(BaseSettings):
     jwt_secret: str = ""
     tz: str = "America/Sao_Paulo"
     jwt_algorithm: str = "HS256"
+    db_echo: bool = False
+    database_url: str = ""
     access_token_expire_minutes: int = 30
 
     project_name: str = "My FastAPI App"
@@ -14,6 +17,7 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+
 
 settings = Settings()
 
