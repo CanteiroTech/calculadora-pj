@@ -14,3 +14,6 @@ check:
 
 pre-commit\:install:
 	@pre-commit install
+
+secret:
+	@python src/core/scripts/gen_hmac_hash.py
