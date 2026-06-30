@@ -1,0 +1,2 @@
+# This file keeps the empty data directory in git.
+# The actual SQLite database file (e.g., app.db) should be ignored.
