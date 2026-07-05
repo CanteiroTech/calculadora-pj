@@ -16,4 +16,7 @@ pre-commit\:install:
 	@pre-commit install
 
 secret:
-	@python src/core/scripts/gen_hmac_hash.py
+	@python -m src.core.scripts.gen_hmac_hash.py
+
+admin:
+	@python -m src.core.scripts.gen_admin_user
