@@ -1,8 +1,9 @@
 from datetime import datetime, timedelta, timezone
-from src.core.config import settings
 
+import bcrypt
 import jwt
 
+from src.core.config import settings
 
 
 def decode_token(token: str) -> dict:
@@ -19,3 +20,16 @@ def encode_token(data: dict, expiration_minutes: int = 120) -> str:
         key=settings.jwt_secret,
         algorithm=settings.jwt_algorithm,
     )
+
+
+def generate_password_hash(password: str) -> str:
+    pwd_bytes = password.encode("utf-8")
+    salt = bcrypt.gensalt()
+    hashed_password = bcrypt.hashpw(pwd_bytes, salt)
+    return hashed_password.decode("utf-8")
+
+
+def check_password_hash(plain_password: str, hashed_password: str) -> bool:
+    pwd_bytes = plain_password.encode("utf-8")
+    hashed_bytes = hashed_password.encode("utf-8")
+    return bcrypt.checkpw(pwd_bytes, hashed_bytes)
