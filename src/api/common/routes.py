@@ -6,6 +6,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from typing_extensions import Annotated
 
 from src.api.common.schemas import HealthCheckResponse
+from src.api.common.services import CommonServices
 from src.core.security import encode_token
 
 router = APIRouter(tags=["Common"])
@@ -17,8 +18,12 @@ def healthcheck():
 
 
 @router.post("/login")
-def login(form_data: Annotated[OAuth2PasswordRequestForm, Depends(OAuth2PasswordRequestForm)]):
+async def login(
+    form_data: Annotated[OAuth2PasswordRequestForm, Depends(OAuth2PasswordRequestForm)],
+    services: Annotated[CommonServices, Depends(CommonServices)],
+):
     try:
+        await services.check_user_password(form_data.username, form_data.password)
         access_token = encode_token({"sub": form_data.username, "username": form_data.username})
         return JSONResponse(
             content={"access_token": access_token, "token_type": "Bearer"}, status_code=status.HTTP_200_OK
