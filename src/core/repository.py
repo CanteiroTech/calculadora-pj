@@ -1,4 +1,5 @@
 from typing import Generic, List, Type, TypeVar
+from uuid import UUID
 
 from sqlalchemy import select
 
@@ -38,15 +39,12 @@ class Repository(Generic[Model]):
         return data
 
     async def upsert(self, data: Model) -> Model:
-        existing = await self.get_one_by_dict(data.__dict__)
-        if existing:
-            [setattr(existing, key, value) for key, value in data.__dict__.items()]
-            await self.session.commit()
-            await self.session.refresh(existing)
-            return existing
-        else:
-            return await self.insert(data)
-
-    async def delete(self, data: Model) -> None:
-        await self.session.delete(data)
+        merged_obj = await self.session.merge(data)
         await self.session.commit()
+        return merged_obj
+
+    async def delete(self, uuid: UUID) -> None:
+        data = await self.get_one_by_dict({"uuid": uuid})
+        if data:
+            await self.session.delete(data)
+            await self.session.commit()
