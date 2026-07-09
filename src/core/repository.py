@@ -21,9 +21,12 @@ class Repository(Generic[Model]):
 
     async def get_one_by_dict(self, filters: dict) -> Model | None:
         stmt = select(self.model).filter_by(**filters)
-        result = await self.session.execute(stmt)
-        data = result.scalars().first()
-        return data
+        try:
+            result = await self.session.execute(stmt)
+            return result.scalars().first()
+        except Exception as e:
+            print(e)
+            raise e
 
     async def insert(self, data: Model) -> Model:
         self.session.add(data)
