@@ -28,11 +28,15 @@ class Repository(Generic[Model]):
             print(e)
             raise e
 
-    async def insert(self, data: Model) -> Model:
-        self.session.add(data)
+    async def get_by_uuid(self, uuid: UUID) -> Model | None:
+        return await self.get_one_by_dict({"uuid": uuid})
+
+    async def insert(self, data: dict) -> Model:
+        model_obj = self.model(**data)
+        self.session.add(model_obj)
         await self.session.commit()
-        await self.session.refresh(data)
-        return data
+        await self.session.refresh(model_obj)
+        return model_obj
 
     async def bulk_insert(self, data: List[Model]) -> List[Model]:
         self.session.add_all(data)
@@ -42,12 +46,13 @@ class Repository(Generic[Model]):
         return data
 
     async def upsert(self, data: Model) -> Model:
-        merged_obj = await self.session.merge(data)
+        model_obj = self.model(**data)
+        merged_obj = await self.session.merge(model_obj)
         await self.session.commit()
         return merged_obj
 
     async def delete(self, uuid: UUID) -> None:
-        data = await self.get_one_by_dict({"uuid": uuid})
+        data = await self.get_by_uuid(uuid)
         if data:
             await self.session.delete(data)
             await self.session.commit()
