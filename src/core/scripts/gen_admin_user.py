@@ -9,7 +9,7 @@ from src.core.database import async_session_factory
 from src.core.security import generate_password_hash
 
 
-async def create_admin_user(name: str, email: str, password: str) -> None:
+async def create_admin_user(email: str, password: str) -> None:
     """Cria o usuário administrador no banco."""
     session = async_session_factory()
     try:
@@ -20,7 +20,7 @@ async def create_admin_user(name: str, email: str, password: str) -> None:
             print(f"Usuário administrador já existe: {user.uuid}")
             await session.close()
             return
-        session.add(User(**{"name": name, "email": email, "password": generate_password_hash(password)}))
+        session.add(User(**{"email": email, "password": generate_password_hash(password)}))
         await session.commit()
     except Exception as e:
         print(f"Erro ao criar usuário administrador: {e}")
@@ -28,7 +28,6 @@ async def create_admin_user(name: str, email: str, password: str) -> None:
 
 
 if __name__ == "__main__":
-    name = input("Nome: ")
     email = input("Email: ")
     password = input("Senha: ")
-    asyncio.run(create_admin_user(name, email, password))
+    asyncio.run(create_admin_user(email, password))
