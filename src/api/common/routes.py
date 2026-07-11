@@ -24,7 +24,7 @@ async def login(
 ):
     try:
         await services.check_user_password(form_data.username, form_data.password)
-        access_token = encode_token({"sub": form_data.username, "username": form_data.username})
+        access_token = encode_token({"sub": form_data.username})
         return JSONResponse(
             content={"access_token": access_token, "token_type": "Bearer"}, status_code=status.HTTP_200_OK
         )

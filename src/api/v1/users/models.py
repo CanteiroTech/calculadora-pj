@@ -16,4 +16,4 @@ class User(Base):
     password: Mapped[str | None] = mapped_column(String, nullable=True)
     person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=True)
 
-    person: Mapped["Persons"] = relationship("Persons")
+    person: Mapped["Persons"] = relationship("Persons", lazy="selectin")

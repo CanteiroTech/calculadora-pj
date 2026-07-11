@@ -1,4 +1,4 @@
-from src.api.v1.usuarios.models import User
+from src.api.v1.users.models import User
 from src.core.repository import Repository
 from src.core.security import check_password_hash
 

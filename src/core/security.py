@@ -3,11 +3,12 @@ from datetime import datetime, timedelta, timezone
 import bcrypt
 import jwt
 
+from src.api.common.schemas import DecodedToken
 from src.core.config import settings
 
 
-def decode_token(token: str) -> dict:
-    return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+def decode_token(token: str) -> DecodedToken:
+    return DecodedToken(**jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]))
 
 
 def encode_token(data: dict, expiration_minutes: int = 120) -> str:

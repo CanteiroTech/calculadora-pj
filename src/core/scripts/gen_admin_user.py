@@ -4,7 +4,7 @@ import asyncio
 
 from sqlalchemy import select
 
-from src.api.v1.usuarios.models import User
+from src.api.v1.users.models import User
 from src.core.database import async_session_factory
 from src.core.security import generate_password_hash
 
