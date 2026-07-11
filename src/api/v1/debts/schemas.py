@@ -17,6 +17,7 @@ class DebtsSchema(BaseModel):
     installments: Optional[int] = 1
     installment_value: Optional[float] = 0.0
 
+
 class DebtsInput(BaseModel):
     name: str
     description: Optional[str] = ""
@@ -25,6 +26,7 @@ class DebtsInput(BaseModel):
     is_credit_card: Optional[bool] = False
     installments: Optional[int] = 1
     installment_value: Optional[float] = 0.0
+
 
 class DebtsUpdate(BaseModel):
     uuid: Optional[UUID] = None
