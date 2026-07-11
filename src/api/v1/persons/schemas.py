@@ -2,16 +2,19 @@ from typing import List, Optional
 from uuid import UUID
 
 from pydantic import BaseModel
+from pydantic.config import ConfigDict
 
 
 class PersonsSchema(BaseModel):
     name: str
     description: Optional[str] = ""
 
+
 class PersonUpdate(BaseModel):
     uuid: UUID
     name: str
     description: Optional[str] = ""
+
 
 class PersonIncome(BaseModel):
     uuid: UUID
@@ -33,6 +36,8 @@ class PersonDebts(BaseModel):
 
 
 class PersonsResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     uuid: UUID
     name: str
     description: Optional[str] = ""
