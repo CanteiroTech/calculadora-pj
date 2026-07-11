@@ -45,7 +45,7 @@ class Repository(Generic[Model]):
             await self.session.refresh(item)
         return data
 
-    async def upsert(self, data: Model) -> Model:
+    async def upsert(self, data: dict) -> Model:
         model_obj = self.model(**data)
         merged_obj = await self.session.merge(model_obj)
         await self.session.commit()
