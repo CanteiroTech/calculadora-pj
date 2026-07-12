@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, Query
 
-from src.api.common.dependencies import get_decoded_token
+from src.api.common.dependencies import get_logged_user
 from src.api.v1.calculos.controller import CalculosController, CalculosResponse
 
 router = APIRouter()
@@ -13,6 +13,6 @@ async def root(
         False, title="Profissional TI, Engenharia e afins", description="Se sua empresa é de TI, engenharia e afins"
     ),
     controller: CalculosController = Depends(CalculosController),
-    _=Depends(get_decoded_token),
+    _=Depends(get_logged_user),
 ):
     return controller.calculo_pj(valor_bruto, profissional_ti_eng)
