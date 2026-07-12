@@ -16,7 +16,9 @@ class PersonUpdate(BaseModel):
     description: Optional[str] = ""
 
 
-class PersonIncome(BaseModel):
+class IncomeData(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     uuid: UUID
     name: str
     description: Optional[str] = ""
@@ -24,7 +26,16 @@ class PersonIncome(BaseModel):
     is_salary: bool
 
 
-class PersonDebts(BaseModel):
+class PersonIncome(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    uuid: UUID
+    income: IncomeData
+
+
+class DebtData(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     uuid: UUID
     name: str
     description: Optional[str] = ""
@@ -33,6 +44,13 @@ class PersonDebts(BaseModel):
     is_credit_card: bool
     installments: Optional[int]
     installment_value: Optional[float]
+
+
+class PersonDebts(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    uuid: UUID
+    debt: DebtData
 
 
 class PersonsResponse(BaseModel):
