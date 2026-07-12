@@ -20,5 +20,6 @@ class IncomesRepository(Repository[Incomes]):
         )
         await self.session.execute(stmt)
         await self.session.commit()
-
+        await self.session.refresh(income)
+        await self.session.close()
         return income
