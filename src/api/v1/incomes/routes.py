@@ -22,7 +22,6 @@ async def get_incomes(
 async def create_income(
     data: IncomeInput, user=Depends(get_logged_user), service: IncomesService = Depends(IncomesService)
 ) -> IncomeSchema:
-    print(user)
     return await service.create_income(data, user)
 
 
