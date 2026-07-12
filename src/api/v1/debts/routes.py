@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 
 from src.api.common.dependencies import get_logged_user
-from src.api.common.schemas import DecodedToken
+from src.api.common.schemas import LoggedUser
 from src.api.v1.debts.schemas import DebtsInput, DebtsSchema, DebtsUpdate
 from src.api.v1.debts.services import DebtsService
 
@@ -19,15 +19,13 @@ async def get_debts(user=Depends(get_logged_user), service: DebtsService = Depen
 
 @router.post("/", response_model=DebtsSchema)
 async def create_debt(
-    data: DebtsInput, token: DecodedToken = Depends(get_logged_user), service: DebtsService = Depends(DebtsService)
+    data: DebtsInput, user: LoggedUser = Depends(get_logged_user), service: DebtsService = Depends(DebtsService)
 ):
-    return await service.create_debt(token.sub, data)
+    return await service.create_debt(data, user)
 
 
 @router.patch("/", response_model=DebtsSchema)
-async def update_debt(
-    data: DebtsUpdate, user=Depends(get_logged_user), service: DebtsService = Depends(DebtsService)
-):
+async def update_debt(data: DebtsUpdate, user=Depends(get_logged_user), service: DebtsService = Depends(DebtsService)):
     print(user)
     return await service.update_debt(data)
 
