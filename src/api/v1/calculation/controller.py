@@ -1,6 +1,6 @@
 from decimal import ROUND_HALF_UP, Decimal
 
-from src.api.v1.calculos.schemas import CalculosResponse, DescontosSchema, ProvisoesSchema
+from src.api.v1.calculation.schemas import CalculosResponse, DescontosSchema, ProvisoesSchema
 
 
 class CalculosController:

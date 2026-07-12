@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, Query
 
 from src.api.common.dependencies import get_logged_user
-from src.api.v1.calculos.controller import CalculosController, CalculosResponse
+from src.api.v1.calculation.controller import CalculosController, CalculosResponse
 
-router = APIRouter()
+router = APIRouter(tags=["Calculation"])
 
 
 @router.get("/", response_model=CalculosResponse)
