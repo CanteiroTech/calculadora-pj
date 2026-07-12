@@ -44,7 +44,7 @@ class PersonsIncomes(Base):
     income_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("incomes.uuid"), nullable=False)
 
     person: Mapped["Persons"] = relationship("Persons", back_populates="individual_incomes")
-    income: Mapped["Incomes"] = relationship("Incomes")
+    income: Mapped["Incomes"] = relationship("Incomes", lazy="joined")
 
 
 class PersonsDebts(Base):
@@ -55,4 +55,4 @@ class PersonsDebts(Base):
     debt_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("debts.uuid"), nullable=False)
 
     person: Mapped["Persons"] = relationship("Persons", back_populates="individual_debts")
-    debt: Mapped["Debts"] = relationship("Debts")
+    debt: Mapped["Debts"] = relationship("Debts", lazy="joined")
