@@ -34,6 +34,8 @@ async def update_person(
 
 
 @router.delete("/{uuid}")
-async def delete_person(uuid: UUID, user: LoggedUser = Depends(get_logged_user), service: PersonsService = Depends(PersonsService)):
+async def delete_person(
+    uuid: UUID, user: LoggedUser = Depends(get_logged_user), service: PersonsService = Depends(PersonsService)
+):
     print(user)
     return await service.delete_person(uuid)

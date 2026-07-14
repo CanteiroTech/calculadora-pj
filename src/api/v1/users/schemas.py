@@ -10,6 +10,7 @@ class Person(BaseModel):
     name: str
     description: Optional[str] = ""
 
+
 class UserSchema(BaseModel):
     uuid: UUID
     email: str

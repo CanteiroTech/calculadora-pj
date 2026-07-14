@@ -12,6 +12,7 @@ class DecodedToken(BaseModel):
 class HealthCheckResponse(BaseModel):
     message: str = "ok"
 
+
 class LoggedUser(BaseModel):
     uuid: UUID
     email: str
