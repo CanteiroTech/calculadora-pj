@@ -8,7 +8,7 @@ from src.api.common.schemas import LoggedUser
 from src.api.v1.debts.schemas import DebtsInput, DebtsSchema, DebtsUpdate
 from src.api.v1.debts.services import DebtsService
 
-router = APIRouter(tags=["debts"])
+router = APIRouter(tags=["Debts"])
 
 
 @router.get("/", response_model=List[DebtsSchema])

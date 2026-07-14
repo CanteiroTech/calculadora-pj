@@ -8,7 +8,7 @@ from src.api.common.schemas import LoggedUser
 from src.api.v1.persons.schemas import PersonsResponse, PersonsSchema, PersonUpdate
 from src.api.v1.persons.services import PersonsService
 
-router = APIRouter(tags=["persons"])
+router = APIRouter(tags=["Persons"])
 
 
 @router.get("/", response_model=List[PersonsResponse])
