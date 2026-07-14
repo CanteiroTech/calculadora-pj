@@ -17,7 +17,7 @@ class PersonsRepository(Repository[Persons]):
             partner = await self.insert(data.model_dump())
             stmt = insert(PersonsPartners).values(
                 {
-                    "person_uuid": user.uuid,
+                    "person_uuid": user.person_uuid,
                     "partner_uuid": partner.uuid,
                 }
             )
