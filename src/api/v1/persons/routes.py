@@ -18,11 +18,11 @@ async def get_all_persons(user: LoggedUser = Depends(get_logged_user), service=D
 
 
 @router.post("/", response_model=PersonsResponse)
-async def create_person(
+async def create_partner(
     data: PersonsSchema, user: LoggedUser = Depends(get_logged_user), service: PersonsService = Depends(PersonsService)
 ):
     print(user)
-    return await service.create_person(data)
+    return await service.create_partner(data, user)
 
 
 @router.patch("/", response_model=PersonsResponse)
