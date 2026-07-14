@@ -23,6 +23,9 @@ class Persons(Base):
     individual_debts: Mapped[list["PersonsDebts"]] = relationship(
         "PersonsDebts", back_populates="person", lazy="selectin"
     )
+    partners: Mapped[list["PersonsPartners"]] = relationship(
+        "PersonsPartners", foreign_keys="[PersonsPartners.person_uuid]", back_populates="person", lazy="selectin"
+    )
 
 
 class PersonsPartners(Base):
@@ -32,7 +35,7 @@ class PersonsPartners(Base):
     person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
     partner_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
 
-    person: Mapped["Persons"] = relationship("Persons", foreign_keys=[person_uuid])
+    person: Mapped["Persons"] = relationship("Persons", foreign_keys=[person_uuid], back_populates="partners")
     partner: Mapped["Persons"] = relationship("Persons", foreign_keys=[partner_uuid])
 
 
