@@ -24,6 +24,16 @@ async def create_debt(
     return await service.create_debt(data, user)
 
 
+@router.post("/partner/{partner_uuid}", response_model=DebtsSchema)
+async def create_partner_debt(
+    partner_uuid: UUID,
+    data: DebtsInput,
+    user: LoggedUser = Depends(get_logged_user),
+    service: DebtsService = Depends(DebtsService),
+):
+    return await service.create_partner_debt(partner_uuid, data, user)
+
+
 @router.patch("/", response_model=DebtsSchema)
 async def update_debt(data: DebtsUpdate, user=Depends(get_logged_user), service: DebtsService = Depends(DebtsService)):
     print(user)
