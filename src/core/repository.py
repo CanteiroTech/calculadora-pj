@@ -28,7 +28,7 @@ class Repository(Generic[Model]):
             print(e)
             raise e
 
-    async def get_by_uuid(self, uuid: UUID) -> Model | None:
+    async def get_by_uuid(self, uuid: UUID | str) -> Model | None:
         return await self.get_one_by_dict({"uuid": uuid})
 
     async def insert(self, data: dict) -> Model:
