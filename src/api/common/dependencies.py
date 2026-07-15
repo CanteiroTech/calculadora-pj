@@ -4,10 +4,11 @@ from fastapi import Depends, status
 from fastapi.exceptions import HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from jwt.exceptions import ExpiredSignatureError
-from sqlalchemy import text
 
 from src.api.common.schemas import LoggedUser
-from src.core.database import async_session_factory
+from src.api.v1.persons.models import Persons
+from src.api.v1.users.models import User
+from src.core.repository import Repository
 from src.core.security import decode_token
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
@@ -17,15 +18,22 @@ async def get_logged_user(
     token: Annotated[str, Depends(oauth2_scheme)],
 ) -> LoggedUser:
     try:
-        db = async_session_factory()
         decoded_token = decode_token(token)
-        stmt = text("SELECT uuid, email, person_uuid FROM users WHERE email = :email")
-        result = await db.execute(stmt, {"email": decoded_token.sub})
-        print(decoded_token.sub)
-        await db.close()
-        data = result.mappings().one_or_none()
-        if not data:
+        user_repository = Repository(User)
+        person_repository = Repository(Persons)
+
+        user_data = await user_repository.get_one_by_dict({"email": decoded_token.sub})
+        if not user_data:
             raise HTTPException(detail="User not found", status_code=status.HTTP_401_UNAUTHORIZED)
-        return LoggedUser(**data)
+
+        person_data = await person_repository.get_one_by_dict({"uuid": user_data.person_uuid})
+        if not person_data:
+            raise HTTPException(detail="Person not found", status_code=status.HTTP_401_UNAUTHORIZED)
+
+        logger_user_data = {
+            **user_data.__dict__,
+            "partners": [p.partner for p in person_data.partners] if person_data.partners else [],
+        }
+        return LoggedUser.model_validate(logger_user_data)
     except ExpiredSignatureError:
         raise HTTPException(detail="Token expired", status_code=status.HTTP_401_UNAUTHORIZED)
