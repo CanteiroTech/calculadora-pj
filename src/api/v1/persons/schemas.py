@@ -60,6 +60,9 @@ class PartnerData(BaseModel):
     uuid: UUID
     name: str
     description: Optional[str] = ""
+    individual_incomes: Optional[List[PersonIncome]] = []
+    individual_debts: Optional[List[PersonDebts]] = []
+
 
 
 class PersonPartners(BaseModel):
