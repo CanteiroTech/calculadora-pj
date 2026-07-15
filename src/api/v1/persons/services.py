@@ -18,7 +18,9 @@ class PersonsService:
     async def create_person(self, data: PersonsSchema):
         return await self.repository.insert(data.model_dump())
 
-    async def create_partner(self, data: PersonsSchema, user: LoggedUser = Depends(get_logged_user)) -> PersonsResponse:
+    async def create_partner(
+        self, data: PersonsSchema, user: LoggedUser = Depends(get_logged_user)
+    ) -> PersonsResponse:
         return PersonsResponse.model_validate(await self.repository.create_partner(data, user))
 
     async def update_person(self, data: PersonUpdate):

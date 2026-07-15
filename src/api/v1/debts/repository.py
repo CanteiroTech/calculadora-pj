@@ -30,10 +30,7 @@ class DebtsRepository(Repository[Debts]):
     async def create_partner_debt(self, partner_uuid: str, data: DebtsInput):
         try:
             debt = await self.insert(data.model_dump())
-            stmt = (
-                insert(PersonsDebts)
-                .values({"person_uuid": UUID(partner_uuid), "debt_uuid": debt.uuid})
-            )
+            stmt = insert(PersonsDebts).values({"person_uuid": UUID(partner_uuid), "debt_uuid": debt.uuid})
             await self.session.execute(stmt)
             await self.session.commit()
             return debt
