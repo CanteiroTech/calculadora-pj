@@ -1,6 +1,8 @@
 from typing import List
 from uuid import UUID
 
+from fastapi import HTTPException
+
 from src.api.common.schemas import LoggedUser
 from src.api.v1.debts.repository import DebtsRepository
 from src.api.v1.debts.schemas import DebtsInput, DebtsSchema, DebtsUpdate
@@ -15,6 +17,11 @@ class DebtsService:
 
     async def create_debt(self, data: DebtsInput, user: LoggedUser) -> DebtsSchema:
         return DebtsSchema.model_validate(await self.repository.create_debt(data, user))
+
+    async def create_partner_debt(self, partner_uuid: UUID, data: DebtsInput, user: LoggedUser) -> DebtsSchema:
+        if all(partner_uuid != partner.uuid for partner in user.partners):
+            raise HTTPException(status_code=403, detail="Partner not permitted")
+        return DebtsSchema.model_validate(await self.repository.create_partner_debt(str(partner_uuid), data))
 
     async def update_debt(self, data: DebtsUpdate) -> DebtsSchema:
         return DebtsSchema.model_validate(await self.repository.upsert(data.model_dump()))
