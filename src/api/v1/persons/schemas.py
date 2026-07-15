@@ -54,6 +54,7 @@ class PersonDebts(BaseModel):
     uuid: UUID
     debt: DebtData
 
+
 class PartnerData(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -62,7 +63,6 @@ class PartnerData(BaseModel):
     description: Optional[str] = ""
     individual_incomes: Optional[List[PersonIncome]] = []
     individual_debts: Optional[List[PersonDebts]] = []
-
 
 
 class PersonPartners(BaseModel):
