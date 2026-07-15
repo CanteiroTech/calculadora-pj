@@ -23,6 +23,8 @@ class PersonsRepository(Repository[Persons]):
             )
             await self.session.execute(stmt)
             await self.session.commit()
+            await self.session.refresh(partner)
+            await self.session.close()
             return partner
         except Exception:
             await self.session.rollback()
