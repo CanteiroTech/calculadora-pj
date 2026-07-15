@@ -36,7 +36,7 @@ class PersonsPartners(Base):
     partner_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
 
     person: Mapped["Persons"] = relationship("Persons", foreign_keys=[person_uuid], back_populates="partners")
-    partner: Mapped["Persons"] = relationship("Persons", foreign_keys=[partner_uuid])
+    partner: Mapped["Persons"] = relationship("Persons", foreign_keys=[partner_uuid], lazy="joined")
 
 
 class PersonsIncomes(Base):
