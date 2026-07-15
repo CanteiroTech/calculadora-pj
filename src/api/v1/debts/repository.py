@@ -1,5 +1,6 @@
-from sqlalchemy.sql import insert
 from uuid import UUID
+
+from sqlalchemy.sql import insert
 
 from src.api.common.schemas import LoggedUser
 from src.api.v1.debts.models import Debts
@@ -33,6 +34,7 @@ class DebtsRepository(Repository[Debts]):
             stmt = insert(PersonsDebts).values({"person_uuid": UUID(partner_uuid), "debt_uuid": debt.uuid})
             await self.session.execute(stmt)
             await self.session.commit()
+            await self.session.close()
             return debt
         except Exception as e:
             await self.session.rollback()
