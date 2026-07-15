@@ -25,6 +25,16 @@ async def create_income(
     return await service.create_income(data, user)
 
 
+@router.post("/partner/{partner_uuid}", response_model=IncomeSchema)
+async def create_partner_income(
+    partner_uuid: UUID,
+    data: IncomeInput,
+    user=Depends(get_logged_user),
+    service: IncomesService = Depends(IncomesService),
+) -> IncomeSchema:
+    return await service.create_partner_income(partner_uuid, data, user)
+
+
 @router.patch("/{uuid}", response_model=IncomeSchema)
 async def update_income(
     data: IncomeUpdate, user=Depends(get_logged_user), service: IncomesService = Depends(IncomesService)
