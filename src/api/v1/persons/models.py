@@ -32,8 +32,8 @@ class PersonsPartners(Base):
     __tablename__ = "persons_partners"
 
     uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
-    partner_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
+    person_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("persons.uuid"), nullable=False)
+    partner_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("persons.uuid"), nullable=False)
 
     person: Mapped["Persons"] = relationship("Persons", foreign_keys=[person_uuid], back_populates="partners")
     partner: Mapped["Persons"] = relationship("Persons", foreign_keys=[partner_uuid], lazy="joined")
@@ -43,8 +43,8 @@ class PersonsIncomes(Base):
     __tablename__ = "persons_incomes"
 
     uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
-    income_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("incomes.uuid"), nullable=False)
+    person_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("persons.uuid"), nullable=False)
+    income_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("incomes.uuid"), nullable=False)
 
     person: Mapped["Persons"] = relationship("Persons", back_populates="individual_incomes")
     income: Mapped["Incomes"] = relationship("Incomes", lazy="joined")
@@ -54,8 +54,8 @@ class PersonsDebts(Base):
     __tablename__ = "persons_debts"
 
     uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
-    debt_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("debts.uuid"), nullable=False)
+    person_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("persons.uuid"), nullable=False)
+    debt_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("debts.uuid"), nullable=False)
 
     person: Mapped["Persons"] = relationship("Persons", back_populates="individual_debts")
     debt: Mapped["Debts"] = relationship("Debts", lazy="joined")

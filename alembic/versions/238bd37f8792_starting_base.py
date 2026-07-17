@@ -1,8 +1,8 @@
 """starting_base
 
-Revision ID: 50783a2fbc4c
+Revision ID: 238bd37f8792
 Revises: 
-Create Date: 2026-07-17 19:29:01.203592
+Create Date: 2026-07-17 19:51:59.125167
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '50783a2fbc4c'
+revision: str = '238bd37f8792'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -48,24 +48,24 @@ def upgrade() -> None:
     )
     op.create_table('persons_debts',
     sa.Column('uuid', sa.String(length=36), nullable=False),
-    sa.Column('person_uuid', sa.UUID(), nullable=False),
-    sa.Column('debt_uuid', sa.UUID(), nullable=False),
+    sa.Column('person_uuid', sa.String(length=36), nullable=False),
+    sa.Column('debt_uuid', sa.String(length=36), nullable=False),
     sa.ForeignKeyConstraint(['debt_uuid'], ['debts.uuid'], name=op.f('fk_persons_debts_debt_uuid_debts')),
     sa.ForeignKeyConstraint(['person_uuid'], ['persons.uuid'], name=op.f('fk_persons_debts_person_uuid_persons')),
     sa.PrimaryKeyConstraint('uuid', name=op.f('pk_persons_debts'))
     )
     op.create_table('persons_incomes',
     sa.Column('uuid', sa.String(length=36), nullable=False),
-    sa.Column('person_uuid', sa.UUID(), nullable=False),
-    sa.Column('income_uuid', sa.UUID(), nullable=False),
+    sa.Column('person_uuid', sa.String(length=36), nullable=False),
+    sa.Column('income_uuid', sa.String(length=36), nullable=False),
     sa.ForeignKeyConstraint(['income_uuid'], ['incomes.uuid'], name=op.f('fk_persons_incomes_income_uuid_incomes')),
     sa.ForeignKeyConstraint(['person_uuid'], ['persons.uuid'], name=op.f('fk_persons_incomes_person_uuid_persons')),
     sa.PrimaryKeyConstraint('uuid', name=op.f('pk_persons_incomes'))
     )
     op.create_table('persons_partners',
     sa.Column('uuid', sa.String(length=36), nullable=False),
-    sa.Column('person_uuid', sa.UUID(), nullable=False),
-    sa.Column('partner_uuid', sa.UUID(), nullable=False),
+    sa.Column('person_uuid', sa.String(length=36), nullable=False),
+    sa.Column('partner_uuid', sa.String(length=36), nullable=False),
     sa.ForeignKeyConstraint(['partner_uuid'], ['persons.uuid'], name=op.f('fk_persons_partners_partner_uuid_persons')),
     sa.ForeignKeyConstraint(['person_uuid'], ['persons.uuid'], name=op.f('fk_persons_partners_person_uuid_persons')),
     sa.PrimaryKeyConstraint('uuid', name=op.f('pk_persons_partners'))
@@ -74,7 +74,7 @@ def upgrade() -> None:
     sa.Column('uuid', sa.String(length=36), nullable=False),
     sa.Column('email', sa.String(), nullable=True),
     sa.Column('password', sa.String(), nullable=True),
-    sa.Column('person_uuid', sa.UUID(), nullable=True),
+    sa.Column('person_uuid', sa.String(length=36), nullable=True),
     sa.Column('role', sa.Enum('ADMIN', 'USER', name='userrolesenum'), nullable=False),
     sa.ForeignKeyConstraint(['person_uuid'], ['persons.uuid'], name=op.f('fk_users_person_uuid_persons')),
     sa.PrimaryKeyConstraint('uuid', name=op.f('pk_users'))
