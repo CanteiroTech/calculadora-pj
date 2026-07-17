@@ -21,7 +21,7 @@ async def create_admin_user(email: str, password: str) -> None:
             print(f"Usuário administrador já existe: {user.uuid}")
             await session.close()
             return
-        session.add(User(**{"email": email, "password": generate_password_hash(password), "role": UserRolesEnum.ADMIN.value}))
+        session.add(User(**{"email": email, "password": generate_password_hash(password), "role": UserRolesEnum.ADMIN}))
         await session.commit()
     except Exception as e:
         print(f"Erro ao criar usuário administrador: {e}")

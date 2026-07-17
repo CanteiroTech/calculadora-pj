@@ -17,6 +17,6 @@ class User(Base):
     email: Mapped[str | None] = mapped_column(String, nullable=True)
     password: Mapped[str | None] = mapped_column(String, nullable=True)
     person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=True)
-    role: Mapped[UserRolesEnum] = mapped_column(Enum(UserRolesEnum), default=UserRolesEnum.USER.value)
+    role: Mapped[UserRolesEnum] = mapped_column(Enum(UserRolesEnum), default=UserRolesEnum.USER)
 
     person: Mapped["Persons"] = relationship("Persons", lazy="selectin")
