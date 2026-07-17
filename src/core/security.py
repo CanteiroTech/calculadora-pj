@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import bcrypt
 import jwt
 
-from src.api.common.schemas import DecodedToken
+from src.core.schemas import DecodedToken
 from src.core.config import settings
 
 
