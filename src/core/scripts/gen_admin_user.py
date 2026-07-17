@@ -7,6 +7,7 @@ from sqlalchemy import select
 from src.api.v1.users.models import User
 from src.core.database import async_session_factory
 from src.core.security import generate_password_hash
+from src.api.v1.users.enums import UserRolesEnum
 
 
 async def create_admin_user(email: str, password: str) -> None:
@@ -20,7 +21,7 @@ async def create_admin_user(email: str, password: str) -> None:
             print(f"Usuário administrador já existe: {user.uuid}")
             await session.close()
             return
-        session.add(User(**{"email": email, "password": generate_password_hash(password)}))
+        session.add(User(**{"email": email, "password": generate_password_hash(password), "role": UserRolesEnum.ADMIN.value}))
         await session.commit()
     except Exception as e:
         print(f"Erro ao criar usuário administrador: {e}")
