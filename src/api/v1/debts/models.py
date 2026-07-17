@@ -12,7 +12,7 @@ from src.core.base import Base
 class Debts(Base):
     __tablename__ = "debts"
 
-    uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     name: Mapped[str] = mapped_column(String, nullable=False)
     description: Mapped[Text] = mapped_column(String, nullable=True)
     value: Mapped[float] = mapped_column(Float, nullable=False)

@@ -13,7 +13,7 @@ from src.core.base import Base
 class Persons(Base):
     __tablename__ = "persons"
 
-    uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     name: Mapped[str] = mapped_column(String, nullable=False)
     description: Mapped[Text] = mapped_column(String, nullable=True)
 
@@ -31,7 +31,7 @@ class Persons(Base):
 class PersonsPartners(Base):
     __tablename__ = "persons_partners"
 
-    uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
     partner_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
 
@@ -42,7 +42,7 @@ class PersonsPartners(Base):
 class PersonsIncomes(Base):
     __tablename__ = "persons_incomes"
 
-    uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
     income_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("incomes.uuid"), nullable=False)
 
@@ -53,7 +53,7 @@ class PersonsIncomes(Base):
 class PersonsDebts(Base):
     __tablename__ = "persons_debts"
 
-    uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     person_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("persons.uuid"), nullable=False)
     debt_uuid: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("debts.uuid"), nullable=False)
 
