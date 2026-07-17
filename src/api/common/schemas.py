@@ -1,5 +1,4 @@
-from typing import List
-from uuid import UUID
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -11,7 +10,8 @@ class HealthCheckResponse(BaseModel):
 
 
 class LoggedUser(BaseModel):
-    uuid: UUID
+    uuid: str
     email: str
-    person_uuid: UUID
-    partners: List[PartnerData]
+    person_uuid: Optional[str] = None
+    role: str
+    partners: Optional[List[PartnerData]] = []
