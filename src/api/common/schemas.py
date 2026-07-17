@@ -6,12 +6,6 @@ from pydantic import BaseModel
 from src.api.v1.persons.schemas import PartnerData
 
 
-class DecodedToken(BaseModel):
-    sub: str
-    iat: int
-    exp: int
-
-
 class HealthCheckResponse(BaseModel):
     message: str = "ok"
 
