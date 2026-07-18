@@ -1,13 +1,16 @@
 from fastapi import APIRouter, Depends
 
 from src.api.common.dependencies import require_admin
+from src.api.v1.admin.dependencies import get_admin_service
+from src.api.v1.admin.schemas import AdminUsersResponse
+from src.api.v1.admin.service import AdminService
 
 router = APIRouter(tags=["Administrator Routes"], dependencies=[Depends(require_admin)])
 
 
-@router.get("/users")
-async def get_users():
-    pass
+@router.get("/users", response_model=list[AdminUsersResponse])
+async def get_users(service: AdminService = Depends(get_admin_service)):
+    return await service.get_users()
 
 
 @router.post("/users")

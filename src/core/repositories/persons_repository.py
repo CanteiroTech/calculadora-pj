@@ -1,5 +1,6 @@
 from sqlite3 import IntegrityError
 
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql import insert
 
 from src.api.common.schemas import LoggedUser
@@ -9,8 +10,8 @@ from src.core.repositories.repository import Repository
 
 
 class PersonsRepository(Repository[Persons]):
-    def __init__(self):
-        super().__init__(Persons)
+    def __init__(self, session: AsyncSession):
+        super().__init__(Persons, session)
 
     async def create_partner(self, data: PersonsSchema, user: LoggedUser) -> Persons:
         try:

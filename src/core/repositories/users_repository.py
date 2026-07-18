@@ -1,15 +1,15 @@
 from sqlalchemy import insert
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.models import Persons
-from src.core.models import Users
 from src.api.v1.users.schemas import UsersInput
+from src.core.models import Persons, Users
 from src.core.repositories.repository import Repository
 from src.core.security import generate_password_hash
 
 
 class UsersRepository(Repository[Users]):
-    def __init__(self):
-        super().__init__(Users)
+    def __init__(self, session: AsyncSession):
+        super().__init__(Users, session)
 
     async def create_user(self, data: UsersInput) -> Users:
         try:

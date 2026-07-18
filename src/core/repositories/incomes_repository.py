@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from sqlalchemy import insert
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.api.common.schemas import LoggedUser
 from src.api.v1.incomes.schemas import IncomeInput
@@ -9,8 +10,8 @@ from src.core.repositories.repository import Repository
 
 
 class IncomesRepository(Repository[Incomes]):
-    def __init__(self):
-        super().__init__(Incomes)
+    def __init__(self, session: AsyncSession):
+        super().__init__(Incomes, session)
 
     async def create_income(self, data: IncomeInput, user: LoggedUser):
         income = await self.insert(data.model_dump())
