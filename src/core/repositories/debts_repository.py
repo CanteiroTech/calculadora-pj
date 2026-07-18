@@ -6,7 +6,7 @@ from src.api.common.schemas import LoggedUser
 from src.core.models import Debts
 from src.api.v1.debts.schemas import DebtsInput
 from src.core.models import PersonsDebts
-from src.core.repository import Repository
+from src.core.repositories.repository import Repository
 
 
 class DebtsRepository(Repository[Debts]):

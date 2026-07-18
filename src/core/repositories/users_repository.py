@@ -3,7 +3,7 @@ from sqlalchemy import insert
 from src.core.models import Persons
 from src.core.models import Users
 from src.api.v1.users.schemas import UsersInput
-from src.core.repository import Repository
+from src.core.repositories.repository import Repository
 from src.core.security import generate_password_hash
 
 

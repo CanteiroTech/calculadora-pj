@@ -1,5 +1,5 @@
 from src.core.models import Users
-from src.core.repository import Repository
+from src.core.repositories.repository import Repository
 from src.core.security import check_password_hash
 
 

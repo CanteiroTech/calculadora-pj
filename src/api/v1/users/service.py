@@ -3,7 +3,7 @@
 from typing import List
 from uuid import UUID
 
-from src.api.v1.users.repository import UsersRepository
+from src.core.repositories import UsersRepository
 from src.api.v1.users.schemas import UsersInput, UsersResponse, UsersUpdate
 
 

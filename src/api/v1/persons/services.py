@@ -4,7 +4,7 @@ from fastapi import Depends
 
 from src.api.common.dependencies import get_logged_user
 from src.api.common.schemas import LoggedUser
-from src.api.v1.persons.repository import PersonsRepository
+from src.core.repositories import PersonsRepository
 from src.api.v1.persons.schemas import PersonsResponse, PersonsSchema, PersonUpdate
 
 

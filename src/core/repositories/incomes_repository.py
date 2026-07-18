@@ -5,7 +5,7 @@ from sqlalchemy import insert
 from src.api.common.schemas import LoggedUser
 from src.api.v1.incomes.schemas import IncomeInput
 from src.core.models import Incomes, PersonsIncomes
-from src.core.repository import Repository
+from src.core.repositories.repository import Repository
 
 
 class IncomesRepository(Repository[Incomes]):

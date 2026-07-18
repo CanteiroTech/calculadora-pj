@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import HTTPException
 
 from src.api.common.schemas import LoggedUser
-from src.api.v1.incomes.repository import IncomesRepository
+from src.core.repositories import IncomesRepository
 from src.api.v1.incomes.schemas import IncomeInput, IncomeSchema, IncomeUpdate
 
 

@@ -4,8 +4,8 @@ from uuid import UUID
 from fastapi import HTTPException
 
 from src.api.common.schemas import LoggedUser
-from src.api.v1.debts.repository import DebtsRepository
 from src.api.v1.debts.schemas import DebtsInput, DebtsSchema, DebtsUpdate
+from src.core.repositories import DebtsRepository
 
 
 class DebtsService:

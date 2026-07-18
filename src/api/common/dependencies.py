@@ -9,7 +9,7 @@ from src.api.common.schemas import LoggedUser
 from src.core.models import Persons
 from src.api.v1.users.enums import UserRolesEnum
 from src.core.models import Users
-from src.core.repository import Repository
+from src.core.repositories.repository import Repository
 from src.core.security import decode_token
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")

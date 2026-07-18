@@ -5,7 +5,7 @@ from sqlalchemy.sql import insert
 from src.api.common.schemas import LoggedUser
 from src.core.models import Persons, PersonsPartners
 from src.api.v1.persons.schemas import PersonsSchema
-from src.core.repository import Repository
+from src.core.repositories.repository import Repository
 
 
 class PersonsRepository(Repository[Persons]):
