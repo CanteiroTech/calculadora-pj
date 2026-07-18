@@ -11,7 +11,7 @@ class Person(BaseModel):
     description: Optional[str] = ""
 
 
-class UserSchema(BaseModel):
+class UsersSchema(BaseModel):
     uuid: UUID
     email: str
     password: str
@@ -19,7 +19,7 @@ class UserSchema(BaseModel):
     person: Optional[Person] = None
 
 
-class UserResponse(BaseModel):
+class UsersResponse(BaseModel):
     model_config = {"from_attributes": True}
 
     uuid: UUID
@@ -27,14 +27,14 @@ class UserResponse(BaseModel):
     person: Optional[Person] = None
 
 
-class UserInput(BaseModel):
+class UsersInput(BaseModel):
     name: str
     description: Optional[str] = ""
     email: str
     password: str
 
 
-class UserUpdate(BaseModel):
+class UsersUpdate(BaseModel):
     uuid: Optional[UUID] = None
     email: Optional[str] = None
     password: Optional[str] = None

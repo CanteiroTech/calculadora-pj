@@ -5,31 +5,31 @@ from fastapi import APIRouter, Depends
 
 from src.api.common.dependencies import get_logged_user, require_basic_user
 from src.api.common.schemas import LoggedUser
-from src.api.v1.users.schemas import UserInput, UserResponse, UserUpdate
+from src.api.v1.users.schemas import UsersInput, UsersResponse, UsersUpdate
 from src.api.v1.users.service import UsersService
 
 router = APIRouter(tags=["Users"], dependencies=[Depends(require_basic_user)])
 
 
-@router.get("/", response_model=List[UserResponse])
+@router.get("/", response_model=List[UsersResponse])
 async def listar_usuarios(user: LoggedUser = Depends(get_logged_user), service: UsersService = Depends(UsersService)):
     return await service.get_all_users()
 
 
-@router.post("/", response_model=UserResponse)
+@router.post("/", response_model=UsersResponse)
 async def criar_usuario(
-    data: UserInput, user: LoggedUser = Depends(get_logged_user), service: UsersService = Depends(UsersService)
-) -> UserResponse:
+    data: UsersInput, user: LoggedUser = Depends(get_logged_user), service: UsersService = Depends(UsersService)
+) -> UsersResponse:
     return await service.create_user(data)
 
 
 @router.patch("/{uuid}")
 async def atualizar_usuario(
     uuid: UUID,
-    data: UserUpdate,
+    data: UsersUpdate,
     user: LoggedUser = Depends(get_logged_user),
     service: UsersService = Depends(UsersService),
-) -> UserResponse | None:
+) -> UsersResponse | None:
     return await service.update_user(uuid, data)
 
 

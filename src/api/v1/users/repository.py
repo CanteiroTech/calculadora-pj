@@ -1,28 +1,29 @@
 from sqlalchemy import insert
 
-from src.api.v1.persons.models import Persons
-from src.api.v1.users.models import User
-from src.api.v1.users.schemas import UserInput
+from src.core.models import Persons
+from src.core.models import Users
+from src.api.v1.users.schemas import UsersInput
 from src.core.repository import Repository
 from src.core.security import generate_password_hash
 
 
-class UsersRepository(Repository[User]):
+class UsersRepository(Repository[Users]):
     def __init__(self):
-        super().__init__(User)
+        super().__init__(Users)
 
-    async def create_user(self, data: UserInput) -> User:
+    async def create_user(self, data: UsersInput) -> Users:
         try:
             stmt = insert(Persons).values({"name": data.name, "description": data.description}).returning(Persons)
 
             result = await self.session.execute(stmt)
             person: Persons = result.scalar_one()
 
-            user = User(email=data.email, password=generate_password_hash(data.password), person_uuid=person.uuid)
+            user = Users(email=data.email, password=generate_password_hash(data.password), person_uuid=person.uuid)
             self.session.add(user)
 
             await self.session.commit()
             await self.session.refresh(user)
+            await self.session.close()
 
             return user
         except Exception as e:

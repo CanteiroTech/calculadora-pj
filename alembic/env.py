@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 # ruff: disable[F403]
-from src.core.alembic_models_imports import *
+from src.core.models import *
 from src.core.base import Base
 from src.core.config import settings
 

@@ -5,8 +5,8 @@ from sqlalchemy import ForeignKey, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.api.v1.debts.models import Debts
-from src.api.v1.incomes.models import Incomes
+from src.core.models import Debts
+from src.core.models import Incomes
 from src.core.base import Base
 
 

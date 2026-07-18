@@ -3,9 +3,8 @@ from uuid import UUID
 from sqlalchemy import insert
 
 from src.api.common.schemas import LoggedUser
-from src.api.v1.incomes.models import Incomes
 from src.api.v1.incomes.schemas import IncomeInput
-from src.api.v1.persons.models import PersonsIncomes
+from src.core.models import Incomes, PersonsIncomes
 from src.core.repository import Repository
 
 

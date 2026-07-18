@@ -5,12 +5,12 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import Enum
 
-from src.api.v1.persons.models import Persons
+from src.core.models import Persons
 from src.core.base import Base
 from src.api.v1.users.enums import UserRolesEnum
 
 
-class User(Base):
+class Users(Base):
     __tablename__ = "users"
 
     uuid: Mapped[UUID] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))

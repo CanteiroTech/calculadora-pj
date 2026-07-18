@@ -3,9 +3,9 @@ from uuid import UUID
 from sqlalchemy.sql import insert
 
 from src.api.common.schemas import LoggedUser
-from src.api.v1.debts.models import Debts
+from src.core.models import Debts
 from src.api.v1.debts.schemas import DebtsInput
-from src.api.v1.persons.models import PersonsDebts
+from src.core.models import PersonsDebts
 from src.core.repository import Repository
 
 

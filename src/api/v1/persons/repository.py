@@ -3,7 +3,7 @@ from sqlite3 import IntegrityError
 from sqlalchemy.sql import insert
 
 from src.api.common.schemas import LoggedUser
-from src.api.v1.persons.models import Persons, PersonsPartners
+from src.core.models import Persons, PersonsPartners
 from src.api.v1.persons.schemas import PersonsSchema
 from src.core.repository import Repository
 

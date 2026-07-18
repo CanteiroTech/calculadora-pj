@@ -6,9 +6,9 @@ from fastapi.security import OAuth2PasswordBearer
 from jwt.exceptions import ExpiredSignatureError
 
 from src.api.common.schemas import LoggedUser
-from src.api.v1.persons.models import Persons
+from src.core.models import Persons
 from src.api.v1.users.enums import UserRolesEnum
-from src.api.v1.users.models import User
+from src.core.models import Users
 from src.core.repository import Repository
 from src.core.security import decode_token
 
@@ -20,7 +20,7 @@ async def get_logged_user(
 ) -> LoggedUser:
     try:
         decoded_token = decode_token(token)
-        user_repository = Repository(User)
+        user_repository = Repository(Users)
         person_repository = Repository(Persons)
 
         user_data = await user_repository.get_one_by_dict({"email": decoded_token.sub})

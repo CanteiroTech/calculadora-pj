@@ -1,11 +1,11 @@
-from src.api.v1.users.models import User
+from src.core.models import Users
 from src.core.repository import Repository
 from src.core.security import check_password_hash
 
 
 class CommonServices:
     def __init__(self):
-        self.user_repository = Repository(User)
+        self.user_repository = Repository(Users)
 
     async def check_user_password(self, email: str, password: str):
         user = await self.user_repository.get_one_by_dict({"email": email})
