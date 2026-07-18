@@ -19,7 +19,7 @@ class IncomesService:
         return IncomeSchema.model_validate(await self.repository.create_income(data, user))
 
     async def create_partner_income(self, partner_uuid: UUID, data: IncomeInput, user: LoggedUser) -> IncomeSchema:
-        if all(partner_uuid != partner.uuid for partner in user.partners):
+        if user.partners and all(partner_uuid != partner.uuid for partner in user.partners):
             raise HTTPException(status_code=403, detail="Partner not permitted")
         return IncomeSchema.model_validate(await self.repository.create_partner_income(str(partner_uuid), data))
 

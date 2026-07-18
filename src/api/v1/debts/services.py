@@ -19,7 +19,7 @@ class DebtsService:
         return DebtsSchema.model_validate(await self.repository.create_debt(data, user))
 
     async def create_partner_debt(self, partner_uuid: UUID, data: DebtsInput, user: LoggedUser) -> DebtsSchema:
-        if all(partner_uuid != partner.uuid for partner in user.partners):
+        if user.partners and all(partner_uuid != partner.uuid for partner in user.partners):
             raise HTTPException(status_code=403, detail="Partner not permitted")
         return DebtsSchema.model_validate(await self.repository.create_partner_debt(str(partner_uuid), data))
 
