@@ -7,7 +7,7 @@ from sqlalchemy.types import Enum
 
 from src.core.models import Persons
 from src.core.base import Base
-from src.api.v1.users.enums import UserRolesEnum
+from src.core.enums import UserRolesEnum
 
 
 class Users(Base):
