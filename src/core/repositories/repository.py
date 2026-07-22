@@ -14,14 +14,16 @@ class Repository(Generic[Model]):
 
     async def get_all(self) -> List[Model]:
         stmt = select(self.model)
-        result = await self.session.execute(stmt)
-        return list(result.scalars().all())
+        async with self.session as db:
+            result = await db.execute(stmt)
+            return list(result.scalars().all())
 
     async def get_one_by_dict(self, filters: dict) -> Model | None:
         stmt = select(self.model).filter_by(**filters)
         try:
-            result = await self.session.execute(stmt)
-            return result.scalars().first()
+            async with self.session as db:
+                result = await db.execute(stmt)
+                return result.scalars().first()
         except Exception as e:
             print(e)
             raise e
@@ -31,26 +33,35 @@ class Repository(Generic[Model]):
 
     async def insert(self, data: dict) -> Model:
         model_obj = self.model(**data)
-        self.session.add(model_obj)
-        await self.session.flush()
-        await self.session.refresh(model_obj)
+        async with self.session as db:
+            db.add(model_obj)
+            await db.flush()
+            await db.refresh(model_obj)
+            await db.commit()
         return model_obj
 
     async def bulk_insert(self, data: List[Model]) -> List[Model]:
-        self.session.add_all(data)
-        await self.session.flush()
-        for item in data:
-            await self.session.refresh(item)
+        async with self.session as db:
+            db.add_all(data)
+            await db.flush()
+            for item in data:
+                await db.refresh(item)
+            await db.commit()
         return data
 
     async def upsert(self, data: dict) -> Model:
-        model_obj = self.model(**data)
-        merged_obj = await self.session.merge(model_obj)
-        await self.session.flush()
+        async with self.session as db:
+            model_obj = self.model(**data)
+            merged_obj = await db.merge(model_obj)
+            await db.flush()
+            await db.refresh(merged_obj)
+            await db.commit()
         return merged_obj
 
-    async def delete(self, uuid: UUID) -> None:
-        data = await self.get_by_uuid(uuid)
-        if data:
-            await self.session.delete(data)
-            await self.session.flush()
+    async def delete(self, uuid: str) -> None:
+        async with self.session as db:
+            data = await self.get_by_uuid(uuid)
+            if data:
+                await db.delete(data)
+                await db.flush()
+                await db.commit()
