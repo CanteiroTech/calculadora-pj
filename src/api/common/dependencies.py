@@ -18,13 +18,13 @@ from src.core.repositories.users_repository import UsersRepository
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
+
 async def get_common_service(session: AsyncSession = Depends(get_async_session)):
     return CommonServices(UsersRepository(session))
 
 
 async def get_logged_user(
-    token: Annotated[str, Depends(oauth2_scheme)],
-    session: AsyncSession = Depends(get_async_session)
+    token: Annotated[str, Depends(oauth2_scheme)], session: AsyncSession = Depends(get_async_session)
 ) -> LoggedUser:
     try:
         decoded_token = decode_token(token)
