@@ -14,4 +14,4 @@ class LoggedUser(BaseModel):
     email: str
     person_uuid: Optional[str] = None
     role: str
-    partners: Optional[List[PartnerData]] = []
+    partners: List[Optional[PartnerData]] = []
