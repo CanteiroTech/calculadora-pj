@@ -1,11 +1,11 @@
 from sqlite3 import IntegrityError
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql import insert
+from sqlalchemy.sql import insert, select
 
 from src.api.common.schemas import LoggedUser
-from src.core.models import Persons, PersonsPartners
 from src.api.v1.persons.schemas import PersonsSchema
+from src.core.models import Persons, PersonsPartners
 from src.core.repositories.repository import Repository
 
 
@@ -30,3 +30,8 @@ class PersonsRepository(Repository[Persons]):
         except Exception:
             await self.session.rollback()
             raise IntegrityError("Not able to create partner")
+
+    async def get_all_partners(self):
+        stmt = select(PersonsPartners)
+        result = await self.session.execute(stmt)
+        return list(result.scalars().all())
