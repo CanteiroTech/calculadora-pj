@@ -5,9 +5,9 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import Enum
 
-from src.core.models import Persons
 from src.core.base import Base
 from src.core.enums import UserRolesEnum
+from src.core.models import Persons
 
 
 class Users(Base):
@@ -19,4 +19,4 @@ class Users(Base):
     person_uuid: Mapped[UUID] = mapped_column(String(36), ForeignKey("persons.uuid"), nullable=True)
     role: Mapped[UserRolesEnum] = mapped_column(Enum(UserRolesEnum), default=UserRolesEnum.USER)
 
-    person: Mapped["Persons"] = relationship("Persons", lazy="selectin")
+    person: Mapped["Persons"] = relationship("Persons", lazy="selectin", cascade="delete")
