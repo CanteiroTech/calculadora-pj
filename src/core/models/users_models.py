@@ -20,3 +20,11 @@ class Users(Base):
     role: Mapped[UserRolesEnum] = mapped_column(Enum(UserRolesEnum), default=UserRolesEnum.USER)
 
     person: Mapped["Persons"] = relationship("Persons", lazy="selectin", cascade="delete")
+
+    @property
+    def total_incomes(self) -> float:
+        return sum(income.income.value for income in self.person.individual_incomes)
+
+    @property
+    def total_expenses(self) -> float:
+        return sum(debt.debt.value for debt in self.person.individual_debts)
