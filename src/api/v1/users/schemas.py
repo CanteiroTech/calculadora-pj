@@ -38,3 +38,12 @@ class UsersUpdate(BaseModel):
     uuid: Optional[UUID] = None
     email: Optional[str] = None
     password: Optional[str] = None
+
+class UserProfile(BaseModel):
+    model_config = {"from_attributes": True}
+
+    uuid: UUID
+    email: str
+    person: Optional[Person] = None
+    total_incomes: float
+    total_expenses: float
