@@ -8,8 +8,8 @@ from src.api.v1.users.schemas import UsersInput, UsersResponse, UsersUpdate
 
 
 class UsersService:
-    def __init__(self):
-        self.repository = UsersRepository()
+    def __init__(self, user_repository: UsersRepository):
+        self.repository = user_repository
 
     async def get_all_users(self) -> List[UsersResponse]:
         return [UsersResponse.model_validate(e) for e in await self.repository.get_all()]
