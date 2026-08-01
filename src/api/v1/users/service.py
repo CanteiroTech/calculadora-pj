@@ -4,7 +4,7 @@ from typing import List
 from uuid import UUID
 
 from src.core.repositories import UsersRepository
-from src.api.v1.users.schemas import UsersInput, UsersResponse, UsersUpdate
+from src.api.v1.users.schemas import UserProfile, UsersInput, UsersResponse, UsersUpdate
 
 
 class UsersService:
@@ -22,3 +22,6 @@ class UsersService:
 
     async def delete_user(self, uuid: UUID) -> None:
         await self.repository.delete(uuid)
+
+    async def get_user_profile(self, uuid: str) -> UserProfile | None:
+        return UserProfile.model_validate(await self.repository.get_by_uuid(uuid))
