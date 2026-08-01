@@ -1,5 +1,4 @@
 from typing import List
-from uuid import UUID
 
 from fastapi import APIRouter, Depends
 
@@ -45,6 +44,6 @@ async def atualizar_usuario(
 
 @router.delete("/{uuid}")
 async def deletar_usuario(
-    uuid: UUID, user: LoggedUser = Depends(get_logged_user), service: UsersService = Depends(get_users_service)
+    uuid: str, user: LoggedUser = Depends(get_logged_user), service: UsersService = Depends(get_users_service)
 ) -> None:
     return await service.delete_user(uuid)
