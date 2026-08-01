@@ -1,7 +1,7 @@
-from sqlalchemy import insert
+from sqlalchemy import insert, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.api.v1.users.schemas import UsersInput
+from src.api.v1.users.schemas import UsersInput, UsersUpdate
 from src.core.models import Persons, Users
 from src.core.repositories.repository import Repository
 from src.core.security import generate_password_hash
@@ -29,3 +29,20 @@ class UsersRepository(Repository[Users]):
         except Exception as e:
             await self.session.rollback()
             raise e
+
+    async def update_user(self, user_uuid: str, user_data: UsersUpdate) -> Users:
+        user = await self.get_by_uuid(user_uuid)
+
+        person_data = {
+            k: v for k, v in {"name": user_data.name, "description": user_data.description}.items() if v is not None
+        }
+        user_data_sanitized = {
+            k: v for k, v in {"email": user_data.email, "password": user_data.password}.items() if v is not None
+        }
+
+        if not user:
+            raise ValueError("User not found")
+        stmt = update(Persons).where(Persons.uuid == user.person_uuid).values(**person_data)
+        await self.session.execute(stmt)
+
+        return await self.upsert({"uuid": user_uuid, **user_data_sanitized})

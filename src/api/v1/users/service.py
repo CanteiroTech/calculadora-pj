@@ -1,10 +1,10 @@
 """Módulo de serviço do domínio de usuários."""
 
 from typing import List
-from uuid import UUID
 
-from src.core.repositories import UsersRepository
 from src.api.v1.users.schemas import UserProfile, UsersInput, UsersResponse, UsersUpdate
+from src.core.repositories import UsersRepository
+from src.core.security import generate_password_hash
 
 
 class UsersService:
@@ -17,10 +17,12 @@ class UsersService:
     async def create_user(self, data: UsersInput) -> UsersResponse:
         return UsersResponse.model_validate(await self.repository.create_user(data))
 
-    async def update_user(self, uuid: UUID, data: UsersUpdate) -> UsersResponse | None:
-        return UsersResponse.model_validate(await self.repository.upsert(data.model_dump(exclude_unset=True)))
+    async def update_user(self, uuid: str, data: UsersUpdate) -> UsersResponse | None:
+        if data.password:
+            data.password = generate_password_hash(data.password)
+        return UsersResponse.model_validate(await self.repository.update_user(uuid, data))
 
-    async def delete_user(self, uuid: UUID) -> None:
+    async def delete_user(self, uuid: str) -> None:
         await self.repository.delete(uuid)
 
     async def get_user_profile(self, uuid: str) -> UserProfile | None:

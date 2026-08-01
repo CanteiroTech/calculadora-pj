@@ -34,14 +34,13 @@ async def get_user_profile(
     return await service.get_user_profile(user.uuid)
 
 
-@router.patch("/{uuid}")
+@router.patch("/profile")
 async def atualizar_usuario(
-    uuid: UUID,
     data: UsersUpdate,
     user: LoggedUser = Depends(get_logged_user),
     service: UsersService = Depends(get_users_service),
 ) -> UsersResponse | None:
-    return await service.update_user(uuid, data)
+    return await service.update_user(user.uuid, data)
 
 
 @router.delete("/{uuid}")

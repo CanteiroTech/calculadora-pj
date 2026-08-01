@@ -35,9 +35,11 @@ class UsersInput(BaseModel):
 
 
 class UsersUpdate(BaseModel):
-    uuid: Optional[UUID] = None
+    name: Optional[str] = None
+    description: Optional[str] = None
     email: Optional[str] = None
     password: Optional[str] = None
+
 
 class UserProfile(BaseModel):
     model_config = {"from_attributes": True}
